@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0f14;
+  --color-ink-2: #131a23;
+  --color-line: #1e2833;
+  --color-line-2: #2a3644;
+  --color-muted: #8798ab;
+  --color-fg: #e8eef5;
+  --color-accent: #ff5d3b;
+  --color-accent-2: #ffb03b;
+  --color-good: #2fd4a0;
+  --color-warn: #ffc14d;
+  --color-bad: #ff6b6b;
+  --font-sans: ui-sans-serif, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+* { border-color: var(--color-line); }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Editorial-weight headings: the product sells judgement, so it should read
+   like a briefing, not a dashboard template. */
+.h-display {
+  font-weight: 680;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.card {
+  background: linear-gradient(180deg, #121924 0%, #0f151e 100%);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+}
+
+.hairline { border-top: 1px solid var(--color-line); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border-radius: 10px; font-weight: 600; font-size: .875rem;
+  padding: .625rem 1rem; transition: all .15s ease; cursor: pointer;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--color-accent); color: #1a0a05; }
+.btn-primary:hover { background: #ff7355; transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--color-fg); border: 1px solid var(--color-line-2); }
+.btn-ghost:hover { background: var(--color-ink-2); border-color: #3a4a5c; }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+.input {
+  width: 100%; background: #0d131b; border: 1px solid var(--color-line-2);
+  border-radius: 10px; padding: .625rem .8rem; color: var(--color-fg); font-size: .9rem;
+  transition: border-color .15s ease;
+}
+.input::placeholder { color: #5d6e82; }
+.input:focus { outline: none; border-color: var(--color-accent); }
+
+.pill {
+  display: inline-flex; align-items: center; gap: .35rem;
+  font-size: .7rem; font-weight: 600; letter-spacing: .02em;
+  padding: .2rem .55rem; border-radius: 999px; border: 1px solid var(--color-line-2);
+  color: var(--color-muted); text-transform: uppercase;
+}
+
+.prose-tight p { margin-bottom: .5rem; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp .35s ease both; }
